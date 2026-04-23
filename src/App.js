@@ -1,25 +1,38 @@
-import logo from './logo.svg';
-import './App.css';
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import UserLogin from './components/UserLogin';
+import UserRegister from './components/UserRegister';
+import UserDashboard from './components/UserDashboard';
+import GovLogin from './components/GovLogin';
+import GovDashboard from './components/GovDashboard';
+import Cart from './components/Cart';
+import OrderHistory from './components/OrderHistory';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <div style={styles.app}>
+        <Routes>
+          <Route path="/" element={<Navigate to="/user/login" />} />
+          <Route path="/user/login" element={<UserLogin />} />
+          <Route path="/user/register" element={<UserRegister />} />
+          <Route path="/user/dashboard" element={<UserDashboard />} />
+          <Route path="/user/cart" element={<Cart />} />
+          <Route path="/user/history" element={<OrderHistory />} />
+          <Route path="/gov/login" element={<GovLogin />} />
+          <Route path="/gov/dashboard" element={<GovDashboard />} />
+        </Routes>
+      </div>
+    </Router>
   );
 }
+
+const styles = {
+  app: {
+    minHeight: '100vh',
+    backgroundColor: '#f0f2f5',
+    fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif"
+  }
+};
 
 export default App;
